@@ -1,0 +1,15 @@
+class Solution {
+public:
+    int findDuplicate(vector<int>& nums) {
+        unordered_map<int,int> mp;
+
+        for(int p:nums){
+            mp[p]++;
+        }
+        for(auto h:mp){
+            if(h.second>1) return h.first;
+        }
+        return -1;
+        
+    }
+};
