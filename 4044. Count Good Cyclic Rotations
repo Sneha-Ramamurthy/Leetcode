@@ -1,0 +1,24 @@
+class Solution {
+public:
+    int countGoodRotations(vector<int>& nums) {
+        int sz = nums.size();
+        int n = sz / 2;
+
+        long long total = accumulate(nums.begin(), nums.end(), 0LL);
+        long long sum1 = accumulate(nums.begin(), nums.begin() + n, 0LL);
+
+        int count = 0;
+
+        for (int i = 0; i < sz; i++) {
+            long long sum2 = total - sum1;
+
+            if (sum1 > sum2)
+                count++;
+
+            sum1 -= nums[i];
+            sum1 += nums[(i + n) % sz];
+        }
+
+        return count;
+    }
+};
